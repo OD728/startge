@@ -12,7 +12,7 @@
 - Neon `> cd ~/_` heading with a slight RGB split, an occasional flicker and a blinking cursor
 - Custom favicon (`favicon.ico`)
 - A random picture on every reload, picked from six animated pixel-art scenes (never the same one twice in a row)
-- Theme switch: a three-stop pill (**vi**, **dracula**, **2049**) in the top-right. The knob slides to the chosen theme and all colors fade over instead of snapping. Your choice is saved with `localStorage`
+- Theme switch: a three-stop pill (**vi**, **dracula**, **2049**, **xmas**) in the top-right. The knob slides to the chosen theme and all colors fade over instead of snapping. Your choice is saved with `localStorage`
 - Magnetic links: a bookmark leans toward the cursor when you get close and springs back when you leave
 - Cursor dot grid: a soft patch of dots appears around the mouse in the theme's accent color and ripples away from it
 - Animated pixel-art image with scanlines, a soft gradient tint to match the active theme and HUD-style corner brackets
@@ -30,6 +30,7 @@ Dark mode only.
 | vi | `vice` | `#141022` | `#e13fbd` pink | `#ffbc53` orange | Default. GTA VI style blue, pink and orange sunset |
 | dracula | `dracula` | `#282a36` | `#ff79c6` pink | `#bd93f9` purple | The [Dracula](https://draculatheme.com) color scheme |
 | 2049 | `haze` | `#1e1e2e` | `#c98245` amber | `#4f9d96` sage | Sodium-orange glow with a teal pop |
+| xmas | `xmas` | `#0d1a15` | `#e23b4a` red | `#f3c35b` gold | Christmas: pine-night background, twinkling string lights along the top and light snowfall |
 
 ## Fonts
 

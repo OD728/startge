@@ -14,6 +14,8 @@
 
 <body class="vice instant">
     <canvas id="bgfx"></canvas>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <svg class="lights" aria-hidden="true"></svg>
     <div class="tag">tyrell terminal 07</div>
     <div class="toggles">
         <div class="switch" role="radiogroup" aria-label="theme">
@@ -21,6 +23,7 @@
             <button role="radio" data-theme="vice">vi</button>
             <button role="radio" data-theme="dracula">dracula</button>
             <button role="radio" data-theme="haze">2049</button>
+            <button role="radio" data-theme="xmas">xmas</button>
         </div>
     </div>
     <div class="clock-block">
@@ -115,8 +118,8 @@
         updateClock();
         setInterval(updateClock, 1000);
 
-        // vice = gta 6 (blue/pink/orange sunset), dracula = dracula colour scheme (purple/pink), haze = 2049 (sodium orange)
-        const themes = ['vice', 'dracula', 'haze'];
+        // vice = gta 6 (blue/pink/orange sunset), dracula = dracula colour scheme (purple/pink), haze = 2049 (sodium orange), xmas = christmas (red/gold on pine, string lights + snow)
+        const themes = ['vice', 'dracula', 'haze', 'xmas'];
         const stops = document.querySelectorAll('.switch button');
 
         function getSaved() {
@@ -212,6 +215,74 @@
         document.documentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
         size();
         if (calm) grid(0); else requestAnimationFrame(frame);
+
+        // christmas: a string of twinkling lights along the top, and light snow (only in the xmas theme)
+        const lights = document.querySelector('.lights');
+        const NS = 'http://www.w3.org/2000/svg';
+        const bulbColors = ['#e23b4a', '#f3c35b', '#2fbf71', '#4aa8ff'];
+
+        function hangLights() {
+            const w = innerWidth, span = 220, sag = 26, top = 6;
+            const swags = Math.max(2, Math.round(w / span)), sw = w / swags;
+            lights.setAttribute('viewBox', `0 0 ${w} 60`);
+            lights.innerHTML = '';
+            let d = `M0 ${top}`;
+            for (let i = 0; i < swags; i++) d += ` Q${sw * i + sw / 2} ${top + sag * 2} ${sw * (i + 1)} ${top}`;
+            const wire = document.createElementNS(NS, 'path');
+            wire.setAttribute('d', d);
+            wire.setAttribute('class', 'wire');
+            lights.appendChild(wire);
+            const per = 6;
+            for (let i = 0; i < swags; i++) {
+                for (let j = 1; j < per; j++) {
+                    const t = j / per;
+                    const x = sw * i + sw * t;
+                    const y = top + 2 * (1 - t) * t * sag * 2 + 2;
+                    const b = document.createElementNS(NS, 'ellipse');
+                    b.setAttribute('cx', x); b.setAttribute('cy', y + 5);
+                    b.setAttribute('rx', 3.2); b.setAttribute('ry', 5);
+                    b.setAttribute('class', 'bulb');
+                    const c = bulbColors[(i * per + j) % bulbColors.length];
+                    b.style.fill = c; b.style.color = c;
+                    b.style.animationDelay = `${-Math.random() * 3}s`;
+                    b.style.animationDuration = `${1.6 + Math.random() * 1.8}s`;
+                    lights.appendChild(b);
+                }
+            }
+        }
+
+        const sn = document.getElementById('snow');
+        const sx = sn.getContext('2d');
+        let flakes = [];
+
+        function sizeSnow() {
+            const dpr = Math.min(devicePixelRatio || 1, 2);
+            sn.width = innerWidth * dpr; sn.height = innerHeight * dpr;
+            sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            flakes = Array.from({ length: Math.round(innerWidth * innerHeight / 14000) }, () => ({
+                x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+                r: 0.6 + Math.random() * 1.6, v: 0.25 + Math.random() * 0.6, p: Math.random() * 6.3
+            }));
+        }
+
+        function snow() {
+            requestAnimationFrame(snow);
+            if (document.hidden || !document.body.classList.contains('xmas')) { sx.clearRect(0, 0, innerWidth, innerHeight); return; }
+            sx.clearRect(0, 0, innerWidth, innerHeight);
+            sx.fillStyle = '#ffffff';
+            for (const f of flakes) {
+                f.y += f.v; f.p += 0.01; f.x += Math.sin(f.p) * 0.3;
+                if (f.y > innerHeight + 4) { f.y = -4; f.x = Math.random() * innerWidth; }
+                sx.globalAlpha = 0.35 + f.r / 5;
+                sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 7); sx.fill();
+            }
+            sx.globalAlpha = 1;
+        }
+
+        hangLights();
+        addEventListener('resize', () => { hangLights(); sizeSnow(); });
+        sizeSnow();
+        if (!calm) requestAnimationFrame(snow);
     </script>
 </body>
 
