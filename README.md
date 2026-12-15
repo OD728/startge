@@ -1,6 +1,6 @@
 # ~/startpage
 
-**Browser startpage:** a dark cyberpunk terminal startpage with three themes.
+**Browser startpage:** a dark cyberpunk terminal startpage with two themes: **vi** and a true-black **amoled**.
 
 ![preview](image26.png)
 
@@ -12,14 +12,15 @@
 - Neon `> cd ~/_` heading with a slight RGB split, an occasional flicker and a blinking cursor
 - Custom favicon (`favicon.ico`)
 - A random picture on every reload, picked from six animated pixel-art scenes (never the same one twice in a row)
-- Theme switch: a three-stop pill (**vi**, **dracula**, **2049**, **xmas**) in the top-right. The knob slides to the chosen theme and all colors fade over instead of snapping. Your choice is saved with `localStorage`
+- Theme switch: a two-stop pill (**vi**, **amoled**) in the top-right. The knob slides to the chosen theme and all colors fade over instead of snapping. Your choice is saved with `localStorage`
 - Magnetic links: a bookmark leans toward the cursor when you get close and springs back when you leave
+- Neon cursor: the pointer is a glowing dot in the theme's colors, and colored sparks fade out along the path the mouse takes (off on touch screens)
 - Cursor dot grid: a soft patch of dots appears around the mouse in the theme's accent color and ripples away from it
 - Animated pixel-art image with scanlines, a soft gradient tint to match the active theme and HUD-style corner brackets
 - Ambient glow behind the image: a blurred copy of the animation bleeds out around the frame, so the glow changes color as the scene moves
 - Small `tyrell terminal 07` tag in the top-left corner
 - Responsive: below 1250px wide the image stacks above the links
-- Respects `prefers-reduced-motion` (flicker, cursor blink, magnetic links and the moving dot grid are switched off)
+- Respects `prefers-reduced-motion` (flicker, cursor blink, magnetic links and the moving dot grid are switched off; the cursor sparks stay on because they only move when you move the mouse)
 
 ## Themes
 
@@ -28,13 +29,11 @@ Dark mode only.
 | Theme | Class | Background | Accent | Secondary | Description |
 |---|---|---|---|---|---|
 | vi | `vice` | `#141022` | `#e13fbd` pink | `#ffbc53` orange | Default. GTA VI style blue, pink and orange sunset |
-| dracula | `dracula` | `#282a36` | `#ff79c6` pink | `#bd93f9` purple | The [Dracula](https://draculatheme.com) color scheme |
-| 2049 | `haze` | `#1e1e2e` | `#c98245` amber | `#4f9d96` sage | Sodium-orange glow with a teal pop |
-| xmas | `xmas` | `#0d1a15` | `#e23b4a` red | `#f3c35b` gold | Christmas: pine-night background, twinkling string lights along the top and light snowfall |
+| amoled | `amoled` | `#000000` | `#cba6f7` mauve | `#fab387` peach | True black for OLED screens, with [Catppuccin Mocha](https://catppuccin.com) pink links, mauve accent and peach titles. No scanlines and a softer picture glow, so the black stays black |
 
 ## Fonts
 
-- [Oxanium](https://fonts.google.com/specimen/Oxanium): links and category titles
+- [Sora](https://fonts.google.com/specimen/Sora): links and category titles
 - [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono): clock, date, theme switch and corner tag
 - [VT323](https://fonts.google.com/specimen/VT323): heading only, for the retro terminal look
 
@@ -87,7 +86,15 @@ body.vice {
 }
 ```
 
-**Adding a theme.** Add a `body.yourtheme { ... }` block with the same variables, add its name to the `themes` array in the script at the bottom of `index.html`, add a `<button role="radio" data-theme="yourtheme">` to the `.switch`, and widen the switch (`grid-template-columns` in `.switch`, plus a `translateX` rule for the new knob position).
+The cursor sparks use three more colors per theme:
+
+```css
+body.vice { --spark1: #ff4fd8; --spark2: #ffbc53; --spark3: #ff8a5c; }
+```
+
+The glowing pointer itself is a small SVG in the `cursor:` rule for each theme in `style.css`.
+
+**Adding a theme.** Add a `body.yourtheme { ... }` block with the same variables, add its name to the `themes` array in the script at the bottom of `index.html`, add a `<button role="radio" data-theme="yourtheme">` to the `.switch`, and widen the switch (`grid-template-columns` in `.switch`, plus a `translateX` rule for the new knob position). Give it `--spark1`–`--spark3` and a `cursor:` rule too.
 
 **Dot grid.** In the `grid()` function in `index.html`, `gap` is the space between dots and `reach` is how far around the cursor they show.
 
