@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>~/startpage</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="lg">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+<main class="page">
+    <svg class="pc" viewBox="180 160 664 736" role="img" aria-label="Pixel computer with a bored face">
+        <g class="leak" aria-hidden="true">
+            <path class="c" d="M-70 352h110v8h-110z M856 420h44v8h-44z M10 506h60v8h-60z M850 596h56v8h-56z"/>
+            <path class="m" d="M40 400h52v8h-52z M868 352h32v8h-32z M-30 640h90v8h-90z"/>
+            <path class="v" d="M-120 400h130v8h-130z M850 528h60v8h-60z M-10 560h56v8h-56z"/>
+        </g>
+        <g class="bob">
+            <image href="assets/pc.webp" x="96" y="160" width="744" height="736"/>
+        <clipPath id="scr"><rect x="288" y="328" width="448" height="352"/></clipPath>
+        <g clip-path="url(#scr)" aria-hidden="true">
+            <image id="art" x="288" y="328" width="448" height="352" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+        </g>
+    </svg>
+
+    <div class="info">
+        <p class="handle">&gt; cd ~/startpage</p>
+        <h1><span id="clock">00:00</span><small id="sec">00</small></h1>
+        <p class="date" id="date"></p>
+
+        <nav class="links" aria-label="Bookmarks">
+            <div class="group mail">
+                <h2>mail</h2>
+                <a class="btn" href="https://app.tuta.com/mail/">tuta</a>
+                <a class="btn" href="https://mail.google.com/mail/u/0/#inbox">gmail</a>
+                <a class="btn" href="https://mail.proton.me">proton</a>
+            </div>
+            <div class="group trash">
+                <h2>trashge</h2>
+                <a class="btn btn-gh" href="https://github.com/">github</a>
+                <a class="btn" href="https://patreon.com/feed/membership">patreon</a>
+            </div>
+            <div class="group social">
+                <h2>social</h2>
+                <a class="btn btn-bsky" href="https://bsky.app/">bsky</a>
+                <a class="btn" href="https://old.reddit.com/r/all/">reddit</a>
+                <a class="btn" href="https://discord.com/">discord</a>
+            </div>
+            <div class="group media">
+                <h2>media</h2>
+                <a class="btn btn-tw" href="https://www.twitch.tv/directory/following/live">twitch</a>
+                <a class="btn music-ytm" href="https://music.youtube.com/"><span class="note" aria-hidden="true">♫</span> ytmusic</a>
+                <a class="btn" href="https://www.youtube.com/feed/subscriptions">youtube</a>
+            </div>
+        </nav>
+
+        <form class="search" action="https://duckduckgo.com/" method="get" role="search">
+            <label for="q">ddg&gt;</label>
+            <input id="q" name="q" type="search" placeholder="search the web" autocomplete="off" spellcheck="false" autofocus>
+            <kbd aria-hidden="true">/</kbd>
+        </form>
+    </div>
+</main>
+
+<script>
+    // a different picture on the screen on every load, never the same one twice in a row
+    const pics = ['cyber001.webp', 'cyber002.webp', 'cyber003.webp', 'cyber004.webp', 'cyber005.webp', 'cyber006.webp'];
+    let n = Math.floor(Math.random() * pics.length);
+    try {
+        if (pics[n] === localStorage.getItem('pic')) n = (n + 1 + Math.floor(Math.random() * (pics.length - 1))) % pics.length;
+        localStorage.setItem('pic', pics[n]);
+    } catch (e) {}
+    const DIR = '../';   // the pictures live one folder up, shared with the first version
+    document.getElementById('art').setAttribute('href', DIR + pics[n]);
+
+    const pad = n => String(n).padStart(2, '0');
+    const days = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+    const months = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+    function tick() {
+        const d = new Date();
+        document.getElementById('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+        document.getElementById('sec').textContent = pad(d.getSeconds());
+        document.getElementById('date').textContent = days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // press / to jump to the search line, Esc to leave it
+    const q = document.getElementById('q');
+    document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+        if (e.key === 'Escape' && document.activeElement === q) q.blur();
+    });
+
+    let lx = -99, ly = -99;
+    addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch' || Math.hypot(e.clientX - lx, e.clientY - ly) < 14) return;
+        lx = e.clientX; ly = e.clientY;
+        const s = document.createElement('span');
+        s.className = 'spark';
+        s.style.setProperty('--c', `var(--spark${1 + Math.floor(Math.random() * 3)})`);
+        s.style.left = lx + 'px'; s.style.top = ly + 'px';
+        document.body.appendChild(s);
+        s.addEventListener('animationend', () => s.remove());
+        setTimeout(() => s.remove(), 1200);
+    });
+
+    const btns = document.querySelectorAll('.btn');
+    const light = (x, y) => btns.forEach(b => {
+        const r = b.getBoundingClientRect();
+        b.style.setProperty('--x', x - r.left - b.clientLeft + 'px');
+        b.style.setProperty('--y', y - r.top - b.clientTop + 'px');
+    });
+    addEventListener('pointermove', e => { if (e.pointerType !== 'touch') light(e.clientX, e.clientY); });
+    document.documentElement.addEventListener('pointerleave', () => light(-999, -999));
+</script>
+</body>
+</html>
