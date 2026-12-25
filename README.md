@@ -11,6 +11,8 @@
 | Terminal | this folder (`index.html`) | the dark cyberpunk page described below |
 | Pixel PC | [`pixel-pc/`](pixel-pc/index.html) | the [itmeron.de](https://itmeron.de) design: a pixel computer showing the random pictures, a big clock and liquid-glass bookmark buttons |
 
+![Pixel PC version preview](pixel-pc/preview.png)
+
 The Pixel PC version uses the same six pictures from this folder, so keep the folder structure. Its fonts ([IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), [Silkscreen](https://fonts.google.com/specimen/Silkscreen)) are included.
 
 ## Features
